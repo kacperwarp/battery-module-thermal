@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure (core, CLI, tests; no GUI)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBPACK_BUILD_GUI=OFF
+      - name: Build
+        run: cmake --build build -j 4
+      - name: Unit tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Example scenario
+        run: ./build/bpack_sim --c-rate 3 --minutes 15 --weak 2,3 --out results/ci
