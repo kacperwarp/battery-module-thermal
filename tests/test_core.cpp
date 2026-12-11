@@ -144,6 +144,17 @@ TEST(Simulation, TransientApproachesSteadyState) {
     EXPECT_LT((transient.temperature() - steady.temperature()).cwiseAbs().maxCoeff(), 1e-4);
 }
 
+TEST(Simulation, RestoreReplaysTheSameTrajectory) {
+    Simulation a, b;
+    for (int k = 0; k < 120; ++k) a.step(1.0);
+    const Eigen::VectorXd saved = a.temperature();
+    for (int k = 0; k < 60; ++k) a.step(1.0);
+    b.restore(saved, 120.0);
+    for (int k = 0; k < 60; ++k) b.step(1.0);
+    EXPECT_DOUBLE_EQ(b.time(), a.time());
+    EXPECT_LT((a.temperature() - b.temperature()).cwiseAbs().maxCoeff(), 1e-12);
+}
+
 // ---------- output ----------
 
 TEST(Output, PngHasSignatureAndEndChunk) {

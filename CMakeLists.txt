@@ -54,10 +54,17 @@ if(BPACK_BUILD_GUI)
   FetchContent_Declare(raygui
     URL https://github.com/raysan5/raygui/archive/refs/tags/4.0.tar.gz
     SOURCE_SUBDIR do-not-configure)
-  FetchContent_MakeAvailable(raylib raygui)
+  # Inter font (SIL Open Font License), used by the window only
+  FetchContent_Declare(inter
+    URL https://github.com/rsms/inter/releases/download/v4.0/Inter-4.0.zip
+    SOURCE_SUBDIR do-not-configure)
+  FetchContent_MakeAvailable(raylib raygui inter)
   add_executable(bpack_gui app/gui/main.cpp)
   target_include_directories(bpack_gui SYSTEM PRIVATE ${raygui_SOURCE_DIR}/src)
   target_link_libraries(bpack_gui PRIVATE bpack raylib)
+  target_compile_definitions(bpack_gui PRIVATE
+    BPACK_FONT_REGULAR="${inter_SOURCE_DIR}/extras/ttf/Inter-Regular.ttf"
+    BPACK_FONT_BOLD="${inter_SOURCE_DIR}/extras/ttf/Inter-SemiBold.ttf")
 endif()
 
 # ---- tests ----

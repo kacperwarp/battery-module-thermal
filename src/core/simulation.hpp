@@ -37,6 +37,8 @@ public:
 
     void reset();             // time 0, uniform initial temperature; settings are kept
     void step(double dt_s);   // advance the transient by dt
+    // Go back to a recorded temperature field and time (e.g. to replay "what if" from there).
+    void restore(const Eigen::VectorXd& temperature, double time_s);
     int solve_steady(int max_iter = 200, double tol_c = 1e-8);  // returns iterations used
 
     void set_c_rate(double c_rate);

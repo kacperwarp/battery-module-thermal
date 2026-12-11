@@ -82,6 +82,14 @@ void Simulation::step(double dt_s) {
     update_cells();
 }
 
+void Simulation::restore(const Eigen::VectorXd& temperature, double time_s) {
+    if (temperature.size() != grid_.n_nodes())
+        throw std::invalid_argument("restore: wrong temperature size");
+    t_ = temperature;
+    time_ = time_s;
+    update_cells();
+}
+
 int Simulation::solve_steady(int max_iter, double tol_c) {
     // Fixed-point (Picard) iteration: heat from the current temperatures -> new steady field.
     for (int it = 1; it <= max_iter; ++it) {

@@ -85,9 +85,24 @@ ctest --test-dir build                      # unit tests
 repeatable), `--dt` (s), `--dx-mm` (grid), `--steady`, `--out DIR`.
 Build without the window (e.g. on a server): `-DBPACK_BUILD_GUI=OFF`.
 
-**Window:** sliders for charging current (0–4C), cooling and simulation speed; click a cell to make
-it weak; hover a cell to see its temperature, current, resistance and heat; *Save PNG + CSV* writes
-to `results/`.
+**Window**
+- *Scenario*: charging current (0–6C), cooling of the cold plate (effective heat transfer
+  coefficient h, from natural air to intensive liquid cooling), charge duration (the run pauses at
+  the end, Play continues beyond it). *Set defaults* restores 2C, 500 W/m²K, 15 min and no weak cells.
+  *Find max C-rate* searches (bisection over full runs) for the largest current that keeps the
+  hottest spot below 45 °C for the whole charge, with the current cooling and weak cells.
+- *Time*: play/pause, +1 min, skip to the end, speed ×1–×100. *History* works like a video
+  player: drag the handle (or click/drag on the temperature chart) to look at any recorded moment
+  (every 10 s) and play it back; *Live* returns to the newest state. If you change a setting while
+  looking at the past, Play continues the simulation from that moment with the new settings
+  ("what if I had reduced the current at minute 5?") and replaces the later history.
+  *Steady state* shows where the module ends up after a very long charge, and updates live while
+  you move the sliders.
+- Click a cell (on the map or its bar) to make it weak (+50% resistance); hover for its
+  temperature, current, resistance and heat. Labels on the map: temperature or current.
+- *Save PNG + CSV* writes the map, cell table and history to `results/`.
+- The window can be resized or made fullscreen; the layout scales to fit.
+- Keys: Space play/pause, → +1 min, R reset, F fullscreen.
 
 Performance (Apple M3, 1 mm grid, 15.8k nodes): 900 time steps (15 min) take ~0.7 s including the
 factorization; on the 0.5 mm grid (63k nodes) ~3.5 s.
